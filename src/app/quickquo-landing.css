@@ -513,7 +513,10 @@ section{position:relative;z-index:1;}
   box-shadow:0 0 28px rgba(139,92,246,.18);
   background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(139,92,246,.04));
 }
-.founder-photo{object-fit:cover;}
+.founder-photo{
+  object-fit:cover;
+  object-position:center 28%;
+}
 .founder-id-text{display:flex;flex-direction:column;gap:2px;}
 .founder-name{font-size:17px;font-weight:700;letter-spacing:-.2px;margin-bottom:2px;}
 .founder-role{font-size:13px;color:var(--text2);font-weight:400;}
