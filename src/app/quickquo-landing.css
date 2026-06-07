@@ -500,19 +500,21 @@ section{position:relative;z-index:1;}
 }
 .founder-card-inner{position:relative;padding:32px 28px;}
 .founder-identity{
-  display:flex;align-items:center;gap:14px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:16px;
   padding-bottom:24px;margin-bottom:24px;
   border-bottom:1px solid var(--border);
 }
-.founder-av{
-  width:52px;height:52px;border-radius:14px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-size:15px;font-weight:800;letter-spacing:.5px;
-  background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(139,92,246,.08));
-  border:1px solid rgba(139,92,246,.32);
-  color:var(--purple2);
-  box-shadow:0 0 24px rgba(139,92,246,.12);
+.founder-photo-wrap{
+  position:relative;
+  width:clamp(96px,22vw,144px);
+  height:clamp(96px,22vw,144px);
+  flex-shrink:0;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(139,92,246,.38);
+  box-shadow:0 0 28px rgba(139,92,246,.18);
+  background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(139,92,246,.04));
 }
+.founder-photo{object-fit:cover;}
+.founder-id-text{display:flex;flex-direction:column;gap:2px;}
 .founder-name{font-size:17px;font-weight:700;letter-spacing:-.2px;margin-bottom:2px;}
 .founder-role{font-size:13px;color:var(--text2);font-weight:400;}
 .founder-body{display:flex;flex-direction:column;gap:14px;}
@@ -676,7 +678,8 @@ section{position:relative;z-index:1;}
   .problem-grid{grid-template-columns:1fr;}
   .feat-grid{grid-template-columns:1fr;}
   .founder-card-inner{padding:24px 20px;}
-  .founder-av{width:46px;height:46px;font-size:14px;border-radius:12px;}
+  .founder-identity{align-items:center;text-align:center;}
+  .founder-id-text{align-items:center;}
   /* Narrow phones: bump muted text for small screens and arm's-length viewing */
   :root{
     --text2:rgba(255,255,255,0.80);

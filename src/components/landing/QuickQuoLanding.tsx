@@ -1,6 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import '@/app/quickquo-landing.css'
 import { LANDING_BODY_HTML } from './landing-body-html'
 
@@ -65,6 +67,7 @@ export function QuickQuoLanding() {
   const landingHtml = useMemo(() => ({ __html: LANDING_BODY_HTML }), [])
   const [waitlistSuccess, setWaitlistSuccess] = useState(false)
   const waitlistSuccessPayload = useRef<{ name: string; email: string } | null>(null)
+  const [founderPhotoMount, setFounderPhotoMount] = useState<HTMLElement | null>(null)
 
   const submitWaitlist = useCallback(async () => {
     console.log(`${LOG} Join button clicked`)
@@ -160,6 +163,10 @@ export function QuickQuoLanding() {
   }, [])
 
   useEffect(() => {
+    setFounderPhotoMount(document.getElementById('founder-photo-mount'))
+  }, [])
+
+  useEffect(() => {
     window.__qqScroll = (id: string) => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -235,11 +242,24 @@ export function QuickQuoLanding() {
   }, [submitWaitlist])
 
   return (
-    <div
-      ref={rootRef}
-      className={waitlistSuccess ? 'qq-wl-submitted' : undefined}
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={landingHtml}
-    />
+    <>
+      <div
+        ref={rootRef}
+        className={waitlistSuccess ? 'qq-wl-submitted' : undefined}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={landingHtml}
+      />
+      {founderPhotoMount &&
+        createPortal(
+          <Image
+            src="/images/jac-founder.jpg"
+            alt="Jac Hughes, Founder of QuickQuo"
+            fill
+            sizes="(max-width: 520px) 96px, 144px"
+            className="founder-photo"
+          />,
+          founderPhotoMount
+        )}
+    </>
   )
 }
