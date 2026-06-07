@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
@@ -91,6 +92,7 @@ export default function RootLayout({
       <body className="bg-bg text-white antialiased">
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
